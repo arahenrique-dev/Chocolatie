@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h2 class="centered">{% if category is defined %}{{ category.name }}{% else %}Tous nos produits{% endif %}</h2>
+    <p class="centered">Regalez-vous avec nos chocolats de haute-gamme</p>
+    <div class="products">
+        {% for product in products %}
+            <div class="card">
+                <img class="productCardImage" src="{{ asset('images/products/' ~ product.productImageFilename) }}" alt="{{ product.name }}">
+                <div class="cardDetails">
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.description }}</p>
+                    <p>{{ product.price }} €</p>
+                    <div class="flex-end">
+                        <a class="link" href="{{ path('app_product_show', {id: product.id}) }}">Voir</a>
+                        <a class="link" href="{{ path('app_cart_add', {id: product.id}) }}">Ajouter au panier</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

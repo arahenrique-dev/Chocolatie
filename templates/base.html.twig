@@ -2,16 +2,52 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
-
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
+        <title>Chocolatiê</title>
+        <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+        <link rel="icon" type="image/x-icon" href="{{ asset('images/logoChocolatie.png') }}">
     </head>
     <body>
-        {% block body %}{% endblock %}
+        <nav  class="navbar">
+            <a class="link" href="{{ path('app_home') }}"><img class="logoChocolatie" src="{{ asset('images/logoChocolatie.png') }}" alt="logo icon" /></a>
+            
+            <div class="linkTabs">
+                <a class="link" href="{{ path('app_products') }}">Tous les produits</a>
+                {% for category in categories %}
+                    <a class="link" href="{{ path('app_products_by_category', {slug: category.slug}) }}">
+                        {{ category.name }}
+                    </a>
+                {% endfor %}
+            </div>
+
+            <div class="flex">
+            <a class="link linkAvecIcon" href="{{ path('app_cart') }}"><img class="brownSVG" src="{{ asset('images/icons/cart.svg') }}" alt="cart icon" /></a>
+
+            {% if is_granted('ROLE_ADMIN') %}
+                <a class="link linkAvecIcon" href="{{ path('admin') }}"><img class="brownSVG" src="{{ asset('images/icons/admin.svg') }}" alt="admin icon" />Admin</a>
+            {% endif %}
+
+            {% if is_granted('ROLE_USER') %}
+                <a class="link linkAvecIcon" href="{{ path('app_profile') }}"><img class="brownSVG" src="{{ asset('images/icons/account.svg') }}" alt="account icon" /> {{ app.user.name }}</a>
+                
+                <div>
+                    <a class="link linkOutline" href="{{ path('app_logout') }}">Déconnexion</a>
+                </div>
+            {% else %}
+                <a class="accented-button" href="{{ path('app_login') }}">Connexion</a>
+                <a class="link linkOutline" href="{{ path('app_register') }}">Inscription</a>
+            {% endif %}
+        </div>
+        </nav>
+
+        <div class="container">
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success">{{ message }}</div>
+            {% endfor %}
+            {% for message in app.flashes('error') %}
+                <div class="alert alert-error">{{ message }}</div>
+            {% endfor %}
+
+            {% block body %}{% endblock %}
+        </div>
     </body>
 </html>

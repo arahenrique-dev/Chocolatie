@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <section class="flex">
+        <div class="flex70">
+            <h1>Votre Panier</h1>
+
+            {% if items is empty %}
+                <p>Votre panier est vide. <a href="{{ path('app_products') }}">Continuer à explorer nos produits</a></p>
+            {% else %}
+                    <div class="cartItems">
+                        {% for item in items %}
+                                <div class="cartProductCard">
+                                    <div class="cartSeparator">
+                                        <div>
+                                            <a href="{{ path('app_product_show', {id: item.product.id}) }}" class="card-link">
+                                                <img class="productImageCart" src="{{ asset('images/products/' ~ item.product.productImageFilename) }}" alt="{{ item.product.name }}">
+                                            </a>
+                                        </div>
+                                        <div class="flexBetween">
+                                            <a href="{{ path('app_product_show', {id: item.product.id}) }}" class="card-link">
+                                                <h3>{{ item.product.name }}</h3>
+                                            </a>
+                                            <p>Prix unitaire : {{ item.product.price }} €</p>
+                                            <div class="cartSeparator">
+                                                <a class="amountButton link" href="{{ path('app_cart_decrease', {id: item.product.id}) }}">-</a>
+                                                <p>{{ item.quantity }}</p>
+                                                <a class="amountButton link" href="{{ path('app_cart_increase', {id: item.product.id}) }}">+</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="cartPriceFlex">
+                                        <h4>{{ (item.product.price * item.quantity)|number_format(2) }} €</h4>
+                                        <div>
+                                            <a class="linkAvecIcon link" href="{{ path('app_cart_remove', {id: item.product.id}) }}"><img class="brownSVG" src="{{ asset('images/icons/remove.svg') }}" alt="remove icon" /> <span>Supprimer</span></a>
+                                        </div>
+                                    </div>
+                                </div>
+                        {% endfor %}
+                    </div>
+                </table>
+
+                <p class="textEnd">Sous-total: {{ total|number_format(2) }} €</p>
+                <p class="textEnd">Frais de livraison: {{ shipping|number_format(2) }} €</p>
+                <h2 class="textEnd"><strong>Total: {{ grandTotal|number_format(2) }} €</strong></h2>
+                </br>
+                <a class="link linkOutline" href="{{ path('app_products') }}">Continuer à explorer</a>
+            {% endif %}
+        </div>
+        <div class="flex30 flexBetween">
+        {% if app.user %}
+            <div>
+            <h3>Informations de livraison</h3>
+            </br>
+            <p><strong>Nom :</strong> {{ app.user.name }} {{ app.user.lastName }}</p>
+            <p><strong>Adresse :</strong> {{ app.user.address }}</p>
+            </div>
+            <a class="link accented-button" href="{{ path('app_checkout') }}">Proceder le payement</a>
+        {% else %}
+            <p>Veuillez <a href="{{ path('app_login') }}">vous connecter</a> pour passer commande.</p>
+        {% endif %}
+        </div>
+    </section>
+{% endblock %}

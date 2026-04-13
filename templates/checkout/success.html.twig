@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Commande réalisée avec succès !</h1>
+    <p>Merci pour votre achat.</p>
+    </br>
+    <a class="link linkOutline" href="{{ path('app_my_orders') }}">Voir mes commandes</a>
+    <a class="accented-button" href="{{ path('app_products') }}">Continuer à explorer</a>
+{% endblock %}

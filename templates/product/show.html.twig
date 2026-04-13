@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <a class="linkAvecIcon link" href="{{ path('app_products') }}"><img class="brownSVG" src="{{ asset('images/icons/return.svg') }}" alt="return icon" /> <span>Retourner</span></a>
+    <div class="flex">
+        <div class="halfFlexDiv">
+            <img class="productImageBanner" src="{{ asset('images/products/' ~ product.productImageFilename) }}" alt="{{ product.name }}">
+        </div>
+        <div class="halfFlexDiv">
+            <h1>{{ product.name }}</h1>
+            <p class="italic">{{ product.description }}</p>
+            <p>{{ product.price }} €</p>
+            <p>Quantité disponible: {{ product.stockQuantity }}</p>
+            <div class="padding24px">
+                <a class=" linkAvecIcon accented-button" href="{{ path('app_cart_add', {id: product.id}) }}"><span>Ajouter au Panier</span><img class="brownSVG" src="{{ asset('images/icons/cart.svg') }}" alt="cart icon" /></a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

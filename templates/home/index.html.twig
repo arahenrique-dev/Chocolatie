@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <section class="hero flex flexCenter">
+        <div class="halfFlexDiv">
+            <p class="accented-paragraph">LE CHOCOLAT EN DOUCEUR</p>
+            <h1>Chocolatiê, la signature du cacao précieux.</h1>
+            <p>Découvrez nos créations artisanales élaborées avec passion dans notre atelier. Des fèves de cacao sourcées avec éthique pour un plaisir authentique.</p>
+            <div class="padding24px">
+                <a class="linkAvecIcon accented-button" href="{{ path('app_products') }}"><span>Decouvrez toutes nos création</span><img class="brownSVG" src="{{ asset('images/icons/goTo.svg') }}" alt="go icon" /></a>
+            </div>
+        </div>
+        <div class="halfFlexDiv">
+            <img class="imgHeroCover" src="{{ asset('./images/products/heroBanner.jpg') }}" alt="chocolates sur la table" />
+        </div>
+    </section>
+    <section>
+        <h2 class="centered">Nos favoris</h2>
+        <p class="centered">Une selection spécialement concue pour vous</p>
+        <div class="products">
+            {% for product in products %}
+                <div class="card">
+                    <img class="productCardImage" src="{{ asset('./images/products/' ~ product.productImageFilename) }}" alt="{{ product.name }}">
+                    <div class="cardDetails">
+                        <h3>{{ product.name }}</h3>
+                        <p>{{ product.description }}</p>
+                        <p>{{ product.price }} €</p>
+                        <div class="flex-end">
+                            <a class="link" href="{{ path('app_product_show', {id: product.id}) }}">View</a>
+                            <a class="link" href="{{ path('app_cart_add', {id: product.id}) }}">Add to cart</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="padding24px flex flexCenter">
+            <a class="link linkOutline" href="{{ path('app_products') }}">Voir tous les produits</a>
+        </div>
+    </section>
+{% endblock %}

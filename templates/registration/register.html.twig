@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Register{% endblock %}
+
+{% block body %}
+    <form method="post" class="form">
+    <h1 class="centered">Veuillez vous enregistrer</h1>
+    {{ form_errors(registrationForm) }}
+
+    <div class="flexCol">
+        <label>Prénom</label>
+        {{ form_widget(registrationForm.name, {'attr': {'class': 'textInput', 'placeholder': 'Votre prénom'}}) }}
+        {{ form_errors(registrationForm.name, {'attr': {'class': 'formError'} }) }}
+    </div>
+
+    <div class="flexCol">
+        <label>Nom</label>
+        {{ form_widget(registrationForm.lastName, {'attr': {'class': 'textInput', 'placeholder': 'Votre nom'}}) }}
+        {{ form_errors(registrationForm.lastName, {'attr': {'class': 'formError'} }) }}
+    </div>
+
+    <div class="flexCol">
+        <label>Courrier élétronique</label>
+        {{ form_widget(registrationForm.email, {'attr': {'class': 'textInput', 'placeholder': 'Votre email'}}) }}
+        {{ form_errors(registrationForm.email, {'attr': {'class': 'formError'} }) }}
+    </div>
+
+    <div class="flexCol">
+        <label>Adresse de livraison</label>
+        {{ form_widget(registrationForm.address, {'attr': {'class': 'textInput', 'placeholder': 'Votre adresse'}}) }}
+        {{ form_errors(registrationForm.address, {'attr': {'class': 'formError'} }) }}
+    </div>
+
+    <div class="flexCol">
+        <label>Date de naissance</label>
+        {{ form_widget(registrationForm.birthDate, {'attr': {'class': 'textInput'}}) }}
+        {{ form_errors(registrationForm.birthDate, {'attr': {'class': 'formError'} }) }}
+    </div>
+
+    <div class="flexCol">
+        <label>Mot de passe</label>
+        {{ form_widget(registrationForm.plainPassword, {'attr': {'class': 'textInput', 'placeholder': 'Votre mot de passe'}}) }}
+        {{ form_errors(registrationForm.plainPassword, {'attr': {'class': 'formError'} }) }}
+    </div>
+
+    <div class="flexCol">
+        <label>Agree terms</label>
+        {{ form_widget(registrationForm.agreeTerms) }}
+        {{ form_errors(registrationForm.agreeTerms) }}
+    </div>
+
+    {{ form_widget(registrationForm._token) }}
+    <button type="submit" class="accented-button">S'inscrire</button>
+</form>
+{% endblock %}
