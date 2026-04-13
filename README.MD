@@ -1,8 +1,8 @@
-# Cocolatie 🍫
+# Chocolatie 🍫
 
-An e-commerce website for a chocolate brand built with Symfony 7.
+Un site e-commerce pour une marque de chocolat, développé avec Symfony 7.
 
-## Requirements
+## Prérequis
 
 - PHP 8.2+
 - Composer
@@ -11,54 +11,45 @@ An e-commerce website for a chocolate brand built with Symfony 7.
 
 ## Installation
 
-### 1. Clone the repository
+### 1. Cloner le dépôt
 
-git clone https://github.com/arahenrique-dev/Chocolatie.git
+git clone https://github.com/yourusername/chocolatie.git
 cd chocolatie
 
-### 2. Install dependencies
+### 2. Installer les dépendances
 
 composer install
 
-### 3. Configure environment
+### 3. Configurer l'environnement
 
-Copy the example env file and fill in your credentials:
+Copier le fichier d'environnement et renseigner vos identifiants :
 
 cp .env .env.local
 
-Edit `.env.local` and set your values:
+Modifier `.env.local` avec vos valeurs :
 
-APP_SECRET=yoursecretkey
-DATABASE_URL="mysql://user:password@127.0.0.1:3306/chocolatie?serverVersion=8.0"
+APP_SECRET=votreclesecrete
+DATABASE_URL="mysql://utilisateur:motdepasse@127.0.0.1:3306/chocolatie?serverVersion=8.0"
 
-### 4. Create the database
+### 4. Créer la base de données
 
 php bin/console doctrine:database:create
 php bin/console doctrine:migrations:migrate
 
-### 5. Load sample data
+### 5. Charger les données de démonstration
 
 php bin/console doctrine:fixtures:load
 
-### 6. Start the server
+### 6. Lancer le serveur
 
 symfony server:start
 
-Then visit http://localhost:8000
+Puis visiter http://localhost:8000
 
-## Default accounts
+## Fonctionnalités
 
-After loading fixtures:
-
-| Role  | Email                    | Password  |
-|-------|--------------------------|-----------|
-| Admin | admin@chocolatie.com      | admin123  |
-| User  | user@cocolatie.com       | user123   |
-
-## Features
-
-- Product catalogue with categories
-- Shopping cart (session-based)
-- User registration with age verification (18+)
-- Order history
-- Admin panel (EasyAdmin 5)
+- Catalogue de produits avec catégories
+- Panier (basé sur la session)
+- Inscription avec contrôle de majorité (18 ans minimum)
+- Historique des commandes
+- Panneau d'administration (EasyAdmin 5)
