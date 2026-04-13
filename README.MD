@@ -1,6 +1,6 @@
 # Chocolatie 🍫
 
-Un site e-commerce pour une marque de chocolat, développé avec Symfony 7.
+Un site e-commerce pour une marque de chocolat, développé avec Symfony.
 
 ## Prérequis
 
@@ -47,9 +47,20 @@ symfony server:start
 Puis visiter http://localhost:8000
 
 ## Fonctionnalités
+OK/ NOK/ Légers bugs/ Syntaxe en place mais non fonctionnelle
 
-- Catalogue de produits avec catégories
-- Panier (basé sur la session)
-- Inscription avec contrôle de majorité (18 ans minimum)
-- Historique des commandes
-- Panneau d'administration (EasyAdmin 5)
+- Login (connexion) : OK
+- Logout (déconnexion) : OK
+- Inscription avec un controle de majorité sur la date de naissance : OK
+- Mise à jour du profil du client connecté : OK
+- Gestion des utilisateurs : OK
+
+- Parcours par catégorie : OK
+- Parcours des articles : OK
+- Mise au panier : OK
+- Ajustement des quantités au panier avec le prix total : OK
+- Message de commande faite : OK
+- Ajout d'un nouveau type d'article proposé  : OK
+- Ajout d'une nouvelle catégorie : OK
+- Gestion du stock : Syntaxe en place mais non fonctionnelle
+
