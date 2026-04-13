@@ -13,7 +13,7 @@ An e-commerce website for a chocolate brand built with Symfony 7.
 
 ### 1. Clone the repository
 
-git clone https://github.com/yourusername/chocolatie.git
+git clone https://github.com/arahenrique-dev/Chocolatie.git
 cd chocolatie
 
 ### 2. Install dependencies
